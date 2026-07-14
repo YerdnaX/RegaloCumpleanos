@@ -1,4 +1,18 @@
 :root {
+	--azul-cielo: #2d9cdb;
+	--azul-profundo: #1d6fa8;
+	--dorado: #f1be48;
+	--durazno: #f4a261;
+	--rosa: #f28bb1;
+	--verde: #7cab49;
+	--coral: #f56b4c;
+	--violeta: #8d68c9;
+	--marfil: #fff7e8;
+	--crema: #f8edd4;
+	--texto-oscuro: #4c3119;
+	--borde-calido: rgba(134, 88, 34, 0.28);
+	--panel-brillo: rgba(255, 248, 225, 0.78);
+	--panel-base: rgba(255, 239, 205, 0.58);
 	--fondo-cinta: #d3a73f;
 	--sombra: 0 12px 22px rgba(77, 48, 20, 0.22);
 }
@@ -11,36 +25,67 @@ body {
 	margin: 0;
 	min-height: 100vh;
 	padding: 0;
-	background: #f2f2f2;
+	background:
+		radial-gradient(circle at 10% 12%, rgba(245, 107, 76, 0.28), transparent 16%),
+		radial-gradient(circle at 82% 10%, rgba(242, 139, 177, 0.26), transparent 18%),
+		radial-gradient(circle at 18% 72%, rgba(124, 171, 73, 0.18), transparent 20%),
+		radial-gradient(circle at 88% 78%, rgba(141, 104, 201, 0.18), transparent 18%),
+		radial-gradient(circle at top left, rgba(242, 139, 177, 0.18), transparent 24%),
+		radial-gradient(circle at top right, rgba(241, 190, 72, 0.22), transparent 26%),
+		linear-gradient(180deg, #83d2f5 0%, #e8f7ff 42%, #fff4de 100%);
 	font-family: Arial, Helvetica, sans-serif;
-	color: #2c2c2c;
+	color: var(--texto-oscuro);
 }
 
 #contenedor {
 	width: 100%;
 	min-height: 100vh;
 	margin: 0;
-	border: 1px solid #9f9f9f;
-	background: #ffffff;
-	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+	border: 1px solid rgba(255, 255, 255, 0.42);
+	background: linear-gradient(180deg, rgba(255, 250, 241, 0.62), rgba(255, 245, 228, 0.78));
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+	position: relative;
+	overflow: hidden;
+}
+
+#contenedor::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 12% 24%, rgba(241, 190, 72, 0.18) 0 3px, transparent 4px),
+		radial-gradient(circle at 32% 14%, rgba(242, 139, 177, 0.2) 0 3px, transparent 4px),
+		radial-gradient(circle at 54% 9%, rgba(124, 171, 73, 0.18) 0 3px, transparent 4px),
+		radial-gradient(circle at 76% 18%, rgba(45, 156, 219, 0.18) 0 3px, transparent 4px),
+		radial-gradient(circle at 90% 12%, rgba(245, 107, 76, 0.2) 0 3px, transparent 4px);
+	pointer-events: none;
+	opacity: 0.75;
 }
 
 #cabecera {
 	padding: 18px 20px;
-	border: 1px solid #bdbdbd;
-	background: repeating-linear-gradient(-45deg, #fafafa 0, #fafafa 6px, #f0f0f0 6px, #f0f0f0 12px);
+	border: 1px solid var(--borde-calido);
+	background:
+		linear-gradient(90deg, rgba(255, 250, 241, 0.95), rgba(255, 233, 182, 0.76)),
+		repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.34) 0, rgba(255, 255, 255, 0.34) 8px, rgba(241, 190, 72, 0.12) 8px, rgba(241, 190, 72, 0.12) 16px);
+	box-shadow:
+		inset 0 -10px 20px rgba(241, 190, 72, 0.1),
+		inset 0 14px 28px rgba(242, 139, 177, 0.08);
 }
 
 #cabecera h1 {
 	margin: 0;
 	font-size: 30px;
 	text-transform: uppercase;
-	letter-spacing: 1px;
+	letter-spacing: 1.5px;
+	color: var(--azul-profundo);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.7), 0 4px 14px rgba(45, 156, 219, 0.18);
 }
 
 #cabecera p {
 	margin: 8px 0 0;
 	font-size: 14px;
+	color: rgba(76, 49, 25, 0.9);
 }
 
 #menu {
@@ -48,22 +93,33 @@ body {
 	width: 18%;
 	min-height: calc(100vh - 152px);
 	padding: 16px 12px;
-	border-left: 1px solid #bdbdbd;
-	border-right: 1px solid #bdbdbd;
-	border-bottom: 1px solid #bdbdbd;
-	background: #f8f8f8;
+	border-left: 1px solid var(--borde-calido);
+	border-right: 1px solid var(--borde-calido);
+	border-bottom: 1px solid var(--borde-calido);
+	background:
+		linear-gradient(180deg, rgba(255, 249, 235, 0.88), rgba(255, 236, 198, 0.78)),
+		radial-gradient(circle at top left, rgba(242, 139, 177, 0.16), transparent 30%),
+		radial-gradient(circle at bottom right, rgba(124, 171, 73, 0.16), transparent 28%);
+	box-shadow: inset -10px 0 18px rgba(241, 190, 72, 0.08);
 }
 
 #menu h2 {
 	margin: 0 0 12px;
 	font-size: 20px;
+	color: var(--azul-profundo);
+	text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 #menu ul {
 	margin: 0;
 	padding-left: 18px;
 	font-size: 14px;
-	line-height: 1.8;
+	line-height: 2;
+	color: var(--texto-oscuro);
+}
+
+#menu li::marker {
+	color: var(--rosa);
 }
 
 #contenido {
@@ -75,20 +131,42 @@ body {
 	align-items: flex-start;
 	justify-content: flex-start;
 	overflow: hidden;
-	border-right: 1px solid #bdbdbd;
-	border-bottom: 1px solid #bdbdbd;
-	background: #ffffff;
+	border-right: 1px solid var(--borde-calido);
+	border-bottom: 1px solid var(--borde-calido);
+	background:
+		linear-gradient(180deg, rgba(255, 252, 245, 0.86), rgba(255, 243, 217, 0.7)),
+		radial-gradient(circle at top right, rgba(45, 156, 219, 0.12), transparent 26%),
+		radial-gradient(circle at bottom left, rgba(242, 139, 177, 0.1), transparent 24%);
+	position: relative;
+}
+
+#contenido::before {
+	content: "";
+	position: absolute;
+	inset: 10px;
+	background:
+		radial-gradient(circle at 8% 10%, rgba(241, 190, 72, 0.12) 0 4px, transparent 5px),
+		radial-gradient(circle at 24% 7%, rgba(242, 139, 177, 0.1) 0 3px, transparent 4px),
+		radial-gradient(circle at 42% 12%, rgba(124, 171, 73, 0.1) 0 3px, transparent 4px),
+		radial-gradient(circle at 60% 9%, rgba(45, 156, 219, 0.12) 0 3px, transparent 4px),
+		radial-gradient(circle at 78% 11%, rgba(245, 107, 76, 0.12) 0 3px, transparent 4px);
+	pointer-events: none;
+	opacity: 0.8;
 }
 
 #pie {
 	clear: both;
 	padding: 10px 18px;
-	border-left: 1px solid #bdbdbd;
-	border-right: 1px solid #bdbdbd;
-	border-bottom: 1px solid #bdbdbd;
-	background: repeating-linear-gradient(-45deg, #fafafa 0, #fafafa 6px, #f0f0f0 6px, #f0f0f0 12px);
+	border-left: 1px solid var(--borde-calido);
+	border-right: 1px solid var(--borde-calido);
+	border-bottom: 1px solid var(--borde-calido);
+	background:
+		linear-gradient(90deg, rgba(255, 247, 232, 0.92), rgba(255, 236, 198, 0.82)),
+		repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.24) 0, rgba(255, 255, 255, 0.24) 8px, rgba(241, 190, 72, 0.08) 8px, rgba(241, 190, 72, 0.08) 16px);
 	text-align: right;
 	font-size: 14px;
+	color: var(--azul-profundo);
+	box-shadow: inset 0 10px 20px rgba(241, 190, 72, 0.08);
 }
 
 #pie p {
@@ -103,10 +181,27 @@ body {
 	align-self: flex-start;
 	height: 100%;
 	overflow: hidden;
-	border: 1px solid #d2d2d2;
+	border: 1px solid rgba(134, 88, 34, 0.24);
+	border-radius: 18px;
+	box-shadow:
+		0 14px 28px rgba(100, 62, 22, 0.16),
+		inset 0 0 0 1px rgba(255, 250, 241, 0.34);
 	background:
 		linear-gradient(rgba(0, 0, 0, 0.2), rgba(0, 0, 0, 0.34)),
 		url("imagendefondo.png") center top / cover no-repeat;
+}
+
+.escena-navidad::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.16) 0 3px, transparent 4px),
+		radial-gradient(circle at 28% 16%, rgba(241, 190, 72, 0.18) 0 3px, transparent 4px),
+		radial-gradient(circle at 64% 10%, rgba(242, 139, 177, 0.16) 0 3px, transparent 4px),
+		radial-gradient(circle at 86% 18%, rgba(124, 171, 73, 0.14) 0 3px, transparent 4px);
+	pointer-events: none;
+	opacity: 0.9;
 }
 
 .regalos {
